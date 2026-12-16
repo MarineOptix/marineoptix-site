@@ -1,263 +1,231 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MarineOptix</title>
-<meta name="description" content="MarineOptix integrates LLMs, AI and AI agents into specialised professional tasks, such as preparing and conducting interviews.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarineOptix Lab — The autonomous shipping office</title>
+<meta name="description" content="MarineOptix Lab researches autonomous shore operations for shipping companies. Explore our hybrid AI architecture, crewing research and PassMuster.">
+<meta name="theme-color" content="#06121d">
 <style>
-/* Layout: single column on chart-paper, one wide hero, a product plate, three capability rows, contact strip. */
-:root {
-  --bg: #eef2f5;
-  --surface: #ffffff;
-  --fg: #0e2236;
-  --muted: #4d6276;
-  --line: #c9d5df;
-  --accent: #d9420b;
-  --accent-ink: #ffffff;
-  --grid: rgba(14, 34, 54, 0.06);
-  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+:root{color-scheme:dark;--bg:#06121d;--ink:#f3f8fc;--dim:#a6bbc9;--a:#65f3cf;--line:#233a47;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{border:none;background:none;cursor:pointer;font:inherit;padding:0}
+a:hover,button:hover,summary:hover{color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:5px}
+.wrap{width:min(89%,1440px);margin:auto}
+header,nav,.links,.brand,.lang,.foot,.readout,.row,.case{display:flex;align-items:center}
+header,.foot,.readout,.row,.case{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:650;gap:11px}
+.brand b,em,.accent{font-style:normal;color:var(--a)}
+nav,.links{gap:clamp(18px,2.4vw,42px);font-size:14px}
+nav{color:#c6d6df}
+.lang{gap:9px;color:#859caa;font:13px var(--mono)}
+.lang button[aria-pressed=true]{color:var(--a)}
+.outline,.cta{display:inline-flex;align-items:center;justify-content:center;gap:20px;border-radius:6px;padding:12px 19px;font-size:14px;border:1px solid #446273;font-weight:600}
+.cta{background:var(--a);color:#051d23;border-color:transparent;padding:15px 22px}
+.cta:hover{background:#a5ffe9;color:#051d23}
+.arrow{font:20px/1 Arial}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 74% 49%,#0a3346 0%,#071c2b 30%,transparent 65%)}
+.heroGrid{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:clamp(590px,47vw,780px);padding:72px 0}
+.heroCopy{z-index:1}
+.kicker,.tag,.readout,.num{font:12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--a)}
+.kicker{display:flex;gap:12px;align-items:center}
+.kicker:before{content:'';width:25px;height:2px;background:var(--a);flex-shrink:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:500;letter-spacing:-.055em;line-height:1.04}
+h1{font-size:clamp(56px,6.1vw,99px);margin:29px 0 24px}
+h1 span{display:block}
+:lang(ru) h1{font-size:clamp(45px,5.25vw,82px);line-height:1.08}
+p{color:var(--dim);max-width:62ch}
+.lead{font-size:clamp(17px,1.35vw,21px);max-width:43ch}
+.actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-top:34px;font-size:15px}
+.actions a+a{display:flex;align-items:center;gap:9px}
+figure{margin:0;width:118%;margin-left:-7%;position:relative}
+#ship{width:100%;display:block}
+.readout{padding:18px 0;border-block:1px solid var(--line);color:#90aab9;font-size:11px;gap:12px;flex-wrap:wrap}
+.readout span:first-child{color:var(--a)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 12px #63ffce88;margin-right:9px}
+.block{padding:clamp(75px,8vw,130px) 0}
+h2{font-size:clamp(38px,4.35vw,72px);max-width:21ch;margin:22px 0 30px}
+h3{font-size:clamp(25px,2.1vw,36px);letter-spacing:-.035em}
+.split{display:grid;grid-template-columns: .93fr 1.07fr;gap:7%}
+.split>div>p{font-size:18px}
+details,.case{border-top:1px solid var(--line)}
+details:last-child,.case:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;cursor:pointer;font-size:clamp(19px,1.6vw,27px);gap:20px;letter-spacing:-.025em;padding:23px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--a);margin-left:auto}
+details[open] summary:after{content:'−'}
+details p{padding:0 12px 25px 40px}
+.tint{background:#0b202e;border-block:1px solid var(--line)}
+.modules{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:42px}
+article{border:1px solid #284857;background:linear-gradient(120deg,#102c3b,#091a27);padding:clamp(24px,3vw,48px);border-radius:10px;display:flex;flex-direction:column;align-items:flex-start}
+article h3{margin:38px 0 15px}
+article p{margin-bottom:28px}
+article a{margin-top:auto;color:var(--a)}
+.tag{font-size:11px}
+.case{padding:24px 0;gap:20px}
+.case span:first-child{flex:0 0 26%;font-size:21px;letter-spacing:-.03em}
+.case span:nth-child(2){color:var(--dim);flex:1}
+.case:hover span{color:var(--a)}
+.contact{padding:75px 0;background:linear-gradient(115deg,#113646,#08202c)}
+.contact h2{max-width:22ch}
+.contact .row{justify-content:flex-start;gap:14px;margin-top:20px}
+.contact button,.foot{font:13px var(--mono);color:var(--dim)}
+.foot{padding:30px 0;gap:20px;flex-wrap:wrap}
+@media(max-width:1050px){nav{display:none}.heroGrid{grid-template-columns:49% 51%}figure{width:124%;margin-left:-11%}.actions{gap:16px}}
+@media(max-width:820px){.heroGrid,.split,.modules{grid-template-columns:1fr;gap:32px}.heroGrid{padding:55px 0 12px}.lead{max-width:52ch}figure{width:108%;margin:-18px -4% 0}h1{font-size:clamp(49px,10.8vw,80px)}:lang(ru) h1{font-size:clamp(39px,9vw,66px)}.case{display:grid;grid-template-columns:1fr auto;gap:6px}.case span:nth-child(2){grid-row:2}.case .arrow{grid-column:2;grid-row:1/3}.readout>span:last-child{display:none}.brand{font-size:20px}header{height:72px}}
+@media(max-width:570px){header .outline{display:none}.kicker,.readout{font-size:10px}.brand{font-size:19px;gap:6px}.brand svg{width:30px}.lead{font-size:16px}.actions{font-size:14px;gap:20px}.cta{padding:13px 15px;gap:12px}.readout{padding:13px 0}.readout>span:nth-child(2){display:none}.split>div>p{font-size:16px}.contact .row{font-size:14px}.tag{letter-spacing:.07em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="top">
+<header class="wrap">
+<a class="brand" href="#top"><svg width="37" height="34" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 28 12 6l8 17L28 6l10 22" stroke="#65f3cf" stroke-width="4"/><path d="M10 28h20" stroke="#fff" stroke-width="3"/></svg><span>MarineOptix <b>Lab</b></span></a>
+<nav><a href="#research" data-ru="Архитектура">Architecture</a><a href="#systems" data-ru="Разработки">Projects</a><a href="#cases" data-ru="Кейсы">Case studies</a></nav>
+<div class="links"><div class="lang"><button data-lang="en" aria-pressed="true">EN</button> / <button data-lang="ru" aria-pressed="false">RU</button></div><a class="outline" href="#contact"><span data-ru="Связаться">Contact lab</span> <span class="arrow">↗</span></a></div>
+</header>
+<main>
+<section class="hero"><div class="wrap heroGrid"><div class="heroCopy">
+<div class="kicker" data-ru="Лаборатория морских технологий">Maritime AI research</div>
+<h1><span data-ru="Автономный">Autonomous</span><span data-ru="офис судоходной">shipping</span><em data-ru="компании.">office.</em></h1>
+<p class="lead" data-ru="Мы исследуем, как передать агентам весь цикл береговых операций судоходной компании — от подбора экипажа до планирования рейсов и расчётов с поставщиками.">We’re building AI agents to run a shipping company’s entire shore office, from crewing and voyage planning to procurement and settlement.</p>
+<div class="actions"><a href="#research" class="cta"><span data-ru="Архитектура">Explore architecture</span> <span class="arrow">↓</span></a><a href="https://passmuster.net/" target="_blank" rel="noopener">PassMuster <span class="accent arrow">↗</span></a></div></div>
+<figure><svg id="ship" viewBox="0 0 800 590" role="img" aria-label="MarineOptix Lab / 01">
+<defs><pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" stroke="#76ccdc" opacity=".14" fill="none"/></pattern>
+<radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="mask"><rect width="800" height="590" fill="url(#fade)"/></mask></defs>
+<rect width="800" height="590" fill="url(#grid)" mask="url(#mask)"/>
+<g fill="none" stroke="#41899a" stroke-width=".8" opacity=".54">
+<ellipse cx="410" cy="352" rx="363" ry="155" transform="rotate(-16 410 352)" stroke-dasharray="4 7"/>
+<ellipse cx="410" cy="352" rx="319" ry="131" transform="rotate(-16 410 352)"/>
+<path d="M55 476 777 206M88 510 773 254M237 242 579 474" stroke-dasharray="4 5"/></g>
+<g id="drawing" stroke-linejoin="round"></g>
+<g fill="none" stroke="#65f3cf" stroke-width="1"><path d="M217 326V188L161 132H74M450 221V92L488 54H600M593 284V407L633 447H747"/>
+<g fill="#65f3cf"><circle cx="217" cy="326" r="4"/><circle cx="450" cy="221" r="4"/><circle cx="593" cy="284" r="4"/></g>
+<g stroke-opacity=".5"><circle cx="217" cy="326" r="10"/><circle cx="450" cy="221" r="10"/><circle cx="593" cy="284" r="10"/></g></g>
+<g font-family="monospace" font-size="14" letter-spacing="1.5" fill="#86f7d8"><text x="74" y="120">01 / CREW</text><text x="488" y="42">02 / VOYAGE</text><text x="608" y="470">03 / SUPPLY</text></g></svg></figure>
+</div></section>
+<div class="wrap readout"><span><i class="dot"></i><span data-ru="Программа исследований">Research programme</span></span><span>MO–01 &nbsp; / &nbsp; <b data-ru="Береговые операции">Shore operations</b></span><span data-ru="Локальные модели + облако">Local inference + cloud</span></div>
+
+<section class="block split wrap" id="research">
+<div><div class="kicker" data-ru="01 / Архитектура">01 / Architecture</div>
+<h2 data-ru="Как работает офис без штата?">Can an office run without a staff?</h2>
+<p data-ru="Цель MarineOptix Lab — проверить, может ли сеть программных агентов заменить весь постоянный штат берегового офиса. В нашей модели судовладелец задаёт полномочия, исключения уходят ответственным специалистам, а каждое действие можно восстановить по журналу событий.">Our research asks whether a network of software agents could replace the entire permanent shore staff. In our proposed design the owner sets mandates, accountable specialists resolve exceptions, and every action leaves a replayable record.</p></div>
+<div>
+<details open><summary><span class="num">01</span><span data-ru="Цифровая модель компании">Operational digital twin</span></summary>
+<p data-ru="Граф связывает суда, рейсы, людей, договоры и обязательства. Каждое утверждение хранит источник, срок действия и версию. Если порт посадки меняется, система пересчитывает зависимые задачи — от доступности сменщика до маршрута перелёта.">A temporal graph links ships, voyages, people, contracts and obligations. Each fact carries its source, validity interval and revision. A change of joining port triggers a review of dependent plans, from relief availability to flight connections.</p></details>
+<details><summary><span class="num">02</span><span data-ru="Локальные модели и облако">Private and cloud inference</span></summary>
+<p data-ru="В проекте локальные модели Qwen или Llama под управлением vLLM извлекают данные из анкет внутри защищённого контура. Шлюз проверяет политику клиента и направляет разрешённый обезличенный контекст в Azure OpenAI или Amazon Bedrock. Неудачные запросы остаются в очереди без автоматической передачи исходных документов.">In our reference design, Qwen or Llama served through vLLM extracts records inside the operator’s network. A policy gateway routes approved, de-identified context to Azure OpenAI or Amazon Bedrock for complex reasoning. If inference fails, the job queues locally. Raw documents stay inside the boundary.</p></details>
+<details><summary><span class="num">03</span><span data-ru="Координация агентов">Agent orchestration</span></summary>
+<p data-ru="Агенты крюинга, снабжения и эксплуатации предлагают действия в структурированном виде. Движок процессов уровня Temporal хранит состояние, сроки и зависимости. Уникальный ключ операции предотвращает повторный заказ или повторную отправку письма после сбоя.">Crewing, procurement and operations agents propose typed actions. A durable workflow engine such as Temporal tracks deadlines, dependencies and recovery. Each external action carries an idempotency key so a retry can’t silently duplicate an order or invitation.</p></details>
+<details><summary><span class="num">04</span><span data-ru="Полномочия и проверка решений">Authority and verification</span></summary>
+<p data-ru="Перед исполнением отдельный модуль проверяет полномочия, лимиты расходов и актуальность доказательств. При противоречии в документах, при найме или принятии финансовых обязательств процесс ждёт решения уполномоченного человека. До запуска агенты проходят проверку на исторических сценариях без доступа к реальным операциям.">An independent rules engine checks permissions, spending limits and evidence freshness before execution. Conflicting documents, hiring decisions and financial commitments require an authorised person. Agents first replay historical cases in shadow mode with no permission to act.</p></details>
+</div></section>
+<section class="tint" id="systems"><div class="wrap block"><div class="kicker" data-ru="02 / Разработки">02 / Projects</div>
+<h2 data-ru="Начинаем с крюинга.">Crewing comes first.</h2>
+<p class="lead" data-ru="Первый сквозной сценарий — найти сменного механика, подтвердить его готовность к посадке и провести предварительное интервью.">Our first end-to-end scenario is finding a relief engineer, confirming availability and conducting a preliminary interview.</p>
+<div class="modules">
+<article><div class="tag" data-ru="01 &nbsp; / &nbsp; Проектирование">01 &nbsp; / &nbsp; In design</div><h3 data-ru="Поиск и связь с кандидатом">Candidate search &amp; outreach</h3>
+<p data-ru="Агент разберёт заявку судовладельца, найдёт резюме в разрешённых базах и покажет подтверждения стажа в должности, опыта на танкерах и работы с Framo. После согласования он свяжется с моряком и уточнит дату готовности.">An agent will parse the owner’s requisition, search authorised CV databases and cite evidence of time in rank, tanker service and Framo experience. With approval, it will contact the seafarer to confirm a joining date.</p>
+<a href="#contact"><span data-ru="Обсудить пилот">Discuss a pilot</span> ↗</a></article>
+<article><div class="tag"><i class="dot"></i><span data-ru="02 &nbsp; / &nbsp; Доступен сейчас">02 &nbsp; / &nbsp; Available now</span></div><h3>PassMuster</h3>
+<p data-ru="Голосовые и текстовые интервью на английском с вопросами по должности и типу судна. Система задаёт уточняющие вопросы и готовит отчёт по критериям. Моряки могут тренироваться самостоятельно. Для интервью по приглашению компании предусмотрена отдельная передача отчёта с согласия кандидата.">Voice and text interviews in English, tailored to rank and vessel type. PassMuster asks follow-up questions and produces a criteria-based report. Seafarers can practise independently. Company invitations support separate, consent-based reporting.</p>
+<a href="https://passmuster.net/" target="_blank" rel="noopener"><span data-ru="Открыть PassMuster">Open PassMuster</span> ↗</a></article>
+</div></div></section>
+<section id="cases" class="wrap block"><div class="kicker" data-ru="03 / Отраслевые кейсы">03 / Industry case studies</div>
+<h2 data-ru="Что уже работает в отрасли">Evidence from the field</h2>
+<p style="margin-bottom:36px" data-ru="Независимые примеры из судоходства и логистики. Источники опубликованы самими компаниями и их технологическими партнёрами.">Independent examples from shipping and logistics, published by the operators and their technology providers.</p>
+<a class="case" target="_blank" rel="noopener" href="https://aws.amazon.com/blogs/architecture/vessel-specific-voyage-optimization-with-machine-learning-manta-on-aws/"><span>Manta / AWS</span><span data-ru="Модели машинного обучения для оптимизации рейса конкретного судна">Vessel-specific machine learning for voyage optimisation</span><span class="arrow">↗</span></a>
+<a class="case" target="_blank" rel="noopener" href="https://www.microsoft.com/en/customers/story/19575-ch-robinson-azure-ai-studio"><span>C.H. Robinson</span><span data-ru="Обработка заявок из электронной почты с помощью Azure AI">Automating inbound logistics requests with Azure AI</span><span class="arrow">↗</span></a>
+<a class="case" target="_blank" rel="noopener" href="https://www.zeronorth.com/press/zeronorth-voyage-optimisation-volare-shipping"><span>Volare Shipping</span><span data-ru="Внедрение ZeroNorth для планирования рейсов танкерного флота">Rolling out ZeroNorth voyage optimisation across a tanker fleet</span><span class="arrow">↗</span></a>
+</section>
+<section class="contact" id="contact"><div class="wrap split"><div><div class="kicker" data-ru="04 / Сотрудничество">04 / Collaborate</div><h2 data-ru="Предложите задачу для пилота">Bring us a workflow.</h2></div>
+<div><p data-ru="Приглашаем крюинговые агентства и судовладельцев протестировать поиск кандидатов и предварительное интервью на примере обезличенной заявки. Для начала расскажите, на каком этапе ваш отдел теряет больше всего времени.">We invite crewing teams and shipowners to explore a pilot using an anonymised vacancy. Tell us where your team loses the most time between receiving a requisition and interviewing a candidate.</p>
+<div class="row"><a href="mailto:2468by4koff@gmail.com">2468by4koff@gmail.com ↗</a><button data-copy="2468by4koff@gmail.com" data-ru="Копировать">Copy</button></div>
+<div class="row"><a href="https://t.me/by4koff" target="_blank" rel="noopener">Telegram @by4koff ↗</a><button data-copy="@by4koff" data-ru="Копировать">Copy</button></div></div></div></section>
+</main><footer class="wrap foot"><span>© <span id="year"></span> MarineOptix Lab</span><a href="#top" data-ru="Наверх ↑">Back to top ↑</a></footer>
+<script>
+const root=document.documentElement;
+const labels=[...document.querySelectorAll('[data-ru]')];
+labels.forEach(el=>el.dataset.en=el.textContent);
+function language(lang){
+  root.lang=lang;
+  labels.forEach(el=>el.textContent=el.dataset[lang]);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  document.title=lang==='ru'?'MarineOptix Lab — Автономный офис судоходной компании':'MarineOptix Lab — The autonomous shipping office';
+  try{localStorage.setItem('mo-lang',lang)}catch{}
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1b2b; --surface: #112740; --fg: #e8eff5; --muted: #9bb0c3;
-    --line: #25405c; --accent: #ff6a35; --accent-ink: #0b1b2b; --grid: rgba(232, 239, 245, 0.05);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b1b2b; --surface: #112740; --fg: #e8eff5; --muted: #9bb0c3;
-  --line: #25405c; --accent: #ff6a35; --accent-ink: #0b1b2b; --grid: rgba(232, 239, 245, 0.05);
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-body {
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  color: var(--fg);
-  font-family: var(--f-body);
-  font-size: 17px;
-  line-height: 1.6;
-  padding-block: 0;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.wrap { max-width: 1040px; margin: 0 auto; }
-
-/* header */
-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; }
-.brand { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; }
-.brand span { color: var(--accent); }
-.lang { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); }
-.lang button {
-  font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; padding: 6px 12px;
-  background: transparent; color: var(--muted); border: 0; cursor: pointer;
-}
-.lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-
-/* hero */
-.hero { padding-block: 56px 72px; }
-.eyebrow { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
-h1 {
-  font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 6.4vw, 4.4rem);
-  line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 28px; max-width: 16ch; text-wrap: balance;
-}
-h1 em { font-style: normal; color: var(--accent); }
-.lead { font-size: 1.2rem; max-width: 56ch; color: var(--muted); margin: 0 0 36px; }
-.lead strong { color: var(--fg); font-weight: 600; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn {
-  display: inline-block; font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 4px;
-  border: 1px solid var(--fg);
-}
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.ghost { background: transparent; }
-.btn:hover { transform: translateY(-1px); }
-@media (prefers-reduced-motion: no-preference) { .btn { transition: transform .15s ease; } }
-
-/* sections */
-section { padding-block: 40px; border-top: 1px solid var(--line); }
-.sec-label { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 24px; }
-h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.5rem, 3.6vw, 2.2rem); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 16px; text-wrap: balance; }
-
-/* what we do */
-.rows { display: grid; gap: 0; }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 40px; padding-block: 22px; border-top: 1px solid var(--line); }
-.row:first-child { border-top: 0; padding-top: 0; }
-.row h3 { font-family: var(--f-display); font-size: 1.2rem; margin: 0; line-height: 1.25; }
-.row p { margin: 0; color: var(--muted); max-width: 60ch; }
-@media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
-
-/* product plate */
-.plate {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  padding: clamp(22px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px;
-}
-.plate h3 { font-family: var(--f-display); font-size: 1.9rem; margin: 0 0 4px; letter-spacing: -0.015em; }
-.tag { font-family: var(--f-mono); font-size: 0.78rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 12px; }
-.plate p { margin: 0 0 20px; color: var(--muted); }
-.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; align-content: start; font-size: 0.95rem; }
-.facts li { padding-block: 11px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
-.facts li:first-child { border-top: 0; padding-top: 0; }
-.facts span:first-child { color: var(--muted); }
-.facts span:last-child { text-align: right; font-weight: 500; }
-@media (max-width: 720px) { .plate { grid-template-columns: minmax(0, 1fr); } }
-
-/* contact */
-.contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.contact { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; min-width: 0; }
-.contact .k { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-.contact .v { font-family: var(--f-display); font-size: 1.25rem; font-weight: 500; margin: 0 0 12px; overflow-wrap: anywhere; user-select: all; }
-.contact .acts { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.92rem; }
-.contact .acts a, .contact .acts button {
-  color: var(--fg); background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
-  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent);
-}
-
-footer { padding-block: 32px 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--muted); font-size: 0.9rem; }
-footer .mono { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.04em; }
-
-[data-lang-hidden] { display: none; }
-</style>
-
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="#top">Marine<span>Optix</span></a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="btn-en" aria-pressed="true">EN</button>
-      <button type="button" id="btn-ru" aria-pressed="false">RU</button>
-    </div>
-  </header>
-
-  <main id="top">
-    <div class="hero">
-      <p class="eyebrow" data-en="LLM · AI · AI agents" data-ru="LLM · ИИ · ИИ-агенты">LLM · AI · AI agents</p>
-      <h1 data-en="We put AI agents to work on <em>specialised</em> tasks." data-ru="Мы подключаем ИИ-агентов к <em>узкоспециализированным</em> задачам.">We put AI agents to work on <em>specialised</em> tasks.</h1>
-      <p class="lead" data-en="MarineOptix integrates large language models, AI and AI agents into the solution of practical problems. One example is <strong>preparing and conducting interviews in narrow professional sectors</strong>, where generic tools do not know what a good answer sounds like." data-ru="MarineOptix встраивает большие языковые модели, ИИ и ИИ-агентов в решение практических задач. Один из примеров: <strong>подготовка и проведение собеседований в узких профессиональных сферах</strong>, где универсальные инструменты не знают, как звучит хороший ответ.">MarineOptix integrates large language models, AI and AI agents into the solution of practical problems. One example is <strong>preparing and conducting interviews in narrow professional sectors</strong>, where generic tools do not know what a good answer sounds like.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://passmuster.net" target="_blank" rel="noopener" data-en="Try PassMuster" data-ru="Открыть PassMuster">Try PassMuster</a>
-        <a class="btn ghost" href="#contact" data-en="Get in touch" data-ru="Связаться">Get in touch</a>
-      </div>
-    </div>
-
-    <section id="product">
-      <p class="sec-label" data-en="Product" data-ru="Продукт">Product</p>
-      <div class="plate">
-        <div>
-          <p class="tag" data-en="Live" data-ru="Работает">Live</p>
-          <h3>PassMuster</h3>
-          <p data-en="A rehearsal for crew interviews at sea. The AI interviewer asks questions for your rank and vessel type, follows up when an answer is thin, and scores each answer against criteria written and approved by serving engineers. Engine ranks are open now." data-ru="Репетиция интервью для работы в судовом экипаже. ИИ-интервьюер задаёт вопросы под вашу должность и тип судна, уточняет, если ответ слабый, и оценивает каждый ответ по критериям, которые написали и проверили действующие инженеры. Машинные должности доступны сейчас.">A rehearsal for crew interviews at sea. The AI interviewer asks questions for your rank and vessel type, follows up when an answer is thin, and scores each answer against criteria written and approved by serving engineers. Engine ranks are open now.</p>
-          <a class="btn primary" href="https://passmuster.net" target="_blank" rel="noopener">passmuster.net</a>
-        </div>
-        <ul class="facts">
-          <li><span data-en="Sector" data-ru="Сфера">Sector</span><span data-en="Shipping, engine ranks" data-ru="Судоходство, машинная команда">Shipping, engine ranks</span></li>
-          <li><span data-en="Format" data-ru="Формат">Format</span><span data-en="~10 questions, voice or text" data-ru="~10 вопросов, голос или текст">~10 questions, voice or text</span></li>
-          <li><span data-en="Scoring" data-ru="Оценка">Scoring</span><span data-en="Expert-approved criteria" data-ru="Критерии от экспертов">Expert-approved criteria</span></li>
-          <li><span data-en="Language" data-ru="Язык">Language</span><span data-en="English" data-ru="Английский">English</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="what">
-      <p class="sec-label" data-en="What we do" data-ru="Чем занимаемся">What we do</p>
-      <div class="rows">
-        <div class="row">
-          <h3 data-en="LLMs inside real workflows" data-ru="LLM внутри рабочих процессов">LLMs inside real workflows</h3>
-          <p data-en="We build the model into a task people already have to do, with the right data, rules and checks around it, so it produces something usable and not a generic answer." data-ru="Мы встраиваем модель в задачу, которую людям уже приходится решать: с нужными данными, правилами и проверками вокруг неё, чтобы на выходе был полезный результат, а не общий ответ.">We build the model into a task people already have to do, with the right data, rules and checks around it, so it produces something usable and not a generic answer.</p>
-        </div>
-        <div class="row">
-          <h3 data-en="AI agents that run a process" data-ru="ИИ-агенты, ведущие процесс">AI agents that run a process</h3>
-          <p data-en="An agent does more than reply. It plans the next step, asks a follow-up, keeps track of what was said and produces a result at the end." data-ru="Агент не просто отвечает. Он планирует следующий шаг, задаёт уточняющие вопросы, помнит, что было сказано, и выдаёт результат в конце.">An agent does more than reply. It plans the next step, asks a follow-up, keeps track of what was said and produces a result at the end.</p>
-        </div>
-        <div class="row">
-          <h3 data-en="Interviews in narrow sectors" data-ru="Собеседования в узких сферах">Interviews in narrow sectors</h3>
-          <p data-en="We prepare candidates for interviews and run them, in fields with their own vocabulary, regulations and unwritten expectations. The questions come from practitioners, and answers are judged against what experts in that field say." data-ru="Мы готовим кандидатов к собеседованиям и проводим их в областях со своей лексикой, регламентами и неписаными ожиданиями. Вопросы берутся у практиков, а ответы оцениваются по тому, что говорят эксперты этой области.">We prepare candidates for interviews and run them, in fields with their own vocabulary, regulations and unwritten expectations. The questions come from practitioners, and answers are judged against what experts in that field say.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <p class="sec-label" data-en="Contact" data-ru="Контакты">Contact</p>
-      <h2 data-en="Have a specialised task in mind?" data-ru="Есть узкая задача?">Have a specialised task in mind?</h2>
-      <p style="color: var(--muted); max-width: 56ch; margin: 0 0 24px;" data-en="Write to us about interview preparation for your sector, or any process you think an AI agent could handle." data-ru="Напишите нам о подготовке к собеседованиям в вашей сфере или о любом процессе, который, по вашему мнению, может вести ИИ-агент.">Write to us about interview preparation for your sector, or any process you think an AI agent could handle.</p>
-      <div class="contacts">
-        <div class="contact">
-          <p class="k">Telegram</p>
-          <p class="v">@by4koff</p>
-          <div class="acts">
-            <a href="https://t.me/by4koff" target="_blank" rel="noopener" data-en="Open chat" data-ru="Открыть чат">Open chat</a>
-            <button type="button" data-copy="@by4koff" data-en="Copy" data-ru="Копировать">Copy</button>
-          </div>
-        </div>
-        <div class="contact">
-          <p class="k">Email</p>
-          <p class="v">2468by4koff@gmail.com</p>
-          <div class="acts">
-            <a href="mailto:2468by4koff@gmail.com" data-en="Write email" data-ru="Написать письмо">Write email</a>
-            <button type="button" data-copy="2468by4koff@gmail.com" data-en="Copy" data-ru="Копировать">Copy</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>© <span id="yr">2026</span> MarineOptix</span>
-    <span class="mono"><a href="https://passmuster.net" target="_blank" rel="noopener">passmuster.net</a></span>
-  </footer>
-</div>
+let lang=navigator.language.startsWith('ru')?'ru':'en';
+try{lang=localStorage.getItem('mo-lang')||lang}catch{}
+language(lang==='ru'?'ru':'en');
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>language(b.dataset.lang));
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=root.lang==='ru'?'Готово':'Copied'}
+  catch{window.prompt(root.lang==='ru'?'Скопируйте контакт':'Copy contact',b.dataset.copy)}
+  setTimeout(()=>b.textContent=b.dataset[root.lang],1500)
+});
+</script>
 
 <script>
-(function () {
-  var root = document.documentElement;
-  var els = document.querySelectorAll("[data-en]");
-  var btnEn = document.getElementById("btn-en");
-  var btnRu = document.getElementById("btn-ru");
-
-  function setLang(l) {
-    for (var i = 0; i < els.length; i++) {
-      var v = els[i].getAttribute("data-" + l);
-      if (v !== null) els[i].innerHTML = v;
-    }
-    root.setAttribute("lang", l);
-    btnEn.setAttribute("aria-pressed", String(l === "en"));
-    btnRu.setAttribute("aria-pressed", String(l === "ru"));
-    try { localStorage.setItem("mo-lang", l); } catch (e) {}
-  }
-  btnEn.addEventListener("click", function () { setLang("en"); });
-  btnRu.addEventListener("click", function () { setLang("ru"); });
-
-  var start = "en";
-  try { start = localStorage.getItem("mo-lang") || ((navigator.language || "").toLowerCase().indexOf("ru") === 0 ? "ru" : "en"); } catch (e) {}
-  setLang(start === "ru" ? "ru" : "en");
-
-  document.getElementById("yr").textContent = new Date().getFullYear();
-
-  document.querySelectorAll("[data-copy]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var text = b.getAttribute("data-copy");
-      var orig = b.innerHTML;
-      var done = function () {
-        b.textContent = root.lang === "ru" ? "Скопировано" : "Copied";
-        setTimeout(function () { b.innerHTML = orig; }, 1400);
-      };
-      try { navigator.clipboard.writeText(text).then(done, function () {}); } catch (e) {}
-    });
-  });
+// Orthographic hull sections and cargo bays, projected into an SVG engineering plate.
+(()=>{
+ const svg=document.getElementById('drawing');
+ let markup='';
+ const point=([x,y,z])=>[(96+x+.61*y).toFixed(1),(475-.37*x+.46*y-z).toFixed(1)].join(',');
+ function line(points,fill='none',stroke='#65c5e1',width=.75){
+   markup+='<'+(fill==='none'?'polyline':'polygon')+' points="'+points.map(point).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+ }
+ function box(x,y,z,l,w,h,light=false){
+   const a=[x,y,z],b=[x+l,y,z],c=[x+l,y+w,z],d=[x,y+w,z];
+   const [e,f,g,k]=[a,b,c,d].map(([i,j])=>[i,j,z+h]);
+   const edge=light?'#83ffe1':'#62bbd5';
+   line([a,d,k,e],light?'#175259':'#0d3449',edge);
+   line([c,d,k,g],light?'#176465':'#0b2b40',edge);
+   line([e,f,g,k],light?'#267c78':'#16526b',edge);
+ }
+ const half=x=>56*Math.min(1,Math.sqrt(Math.max(0,x)/83),Math.sqrt((635-x)/45));
+ const section=(x,t)=>[x+20*(1-t),half(x)*(.72+.28*t),t*57+Math.max(0,98-x)*.12];
+ const xs=Array.from({length:101},(_,i)=>i*6.1);
+ const rail=t=>xs.map(x=>section(x,t));
+ line([...rail(1),...rail(0).reverse()],'#071e32','#74dcf0',1.5);
+ for(let i=1;i<10;i++)line(rail(i/10),'none',i===2?'#66f8d7':'#3585a6',i===2?1.6:.6);
+ xs.forEach(x=>line([section(x,0),section(x,1)],'none','#367e99',.55));
+ line([...rail(1),...rail(1).reverse().map(([x,y,z])=>[x,-y,z])],'#123f54','#8de7f5',1.6);
+ for(let x=15;x<609;x+=8)line([[x,-half(x),59],[x,half(x),59]],'none','#23718c',.65);
+ for(let x=585;x>=485;x-=50) for(let y=-45;y<45;y+=18)box(x,y,59,23,16,15);
+ box(483,-43,59,56,86,56);
+ for(let z=72;z<=120;z+=12)box(481,-46,z,61,92,3,true);
+ box(476,-57,124,65,114,14);
+ for(let y=-51;y<53;y+=9)box(475,y,128,2,6,6,true);
+ for(let x=478;x<539;x+=8)box(x,57,128,5,1,6,true);
+ box(481,-52,138,56,104,4,true);
+ box(522,-19,141,23,38,26);
+ box(522,-19,162,23,38,5,true);
+ for(let y of [-25,0,25]){
+   const h=y===0?194:162;
+   line([[500,y,142],[500,y,h]],'none','#b2eff7',2);
+   line([[500,y-9,h-7],[500,y+9,h-7]],'none','#b2eff7',1.6);
+ }
+ for(let bay=8;bay>=0;bay--){
+   const x=66+bay*46;
+   for(let j=0;j<6;j++){
+     let y=-48+j*16;
+     const n=[2,3,3,4,3,4,4,3,3][bay]-(j===5&&bay%3===0?1:0);
+     for(let k=0;k<n;k++){
+       const z=59+k*15;
+       box(x,y,z,42,15,14,(bay===3&&k===2)||(bay===7&&j===5&&k===1)||(bay===1&&j===3));
+       if(j===5)for(let i=4;i<42;i+=4)line([[x+i,y+15,z+2],[x+i,y+15,z+12]],'none','#377c95',.5);
+     }
+   }
+ }
+ line([[30,0,66],[30,0,103]],'none','#a6f6ff',1.7);
+ line([[30,-9,96],[30,9,96]],'none','#a6f6ff',1.3);
+ for(let y of [-14,12])box(38,y,66,13,9,5,true);
+ svg.innerHTML=markup;
 })();
 </script>
-</body>
-</html>
+</body></html>
