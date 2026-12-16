@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MarineOptix Lab — The autonomous shipping office</title>
-<meta name="description" content="MarineOptix Lab researches autonomous shore operations for shipping companies. Explore our hybrid AI architecture, crewing research and PassMuster.">
+<title>MarineOptix Lab — Autonomous Company Research</title>
+<meta name="description" content="MarineOptix Lab is researching a company builder for any industry. Founders set the mandate. AI agents explore markets, design products, price offers and run operations. Shipping is our first experiment.">
 <meta name="theme-color" content="#06121d">
 <style>
 :root{color-scheme:dark;--bg:#06121d;--ink:#f3f8fc;--dim:#a6bbc9;--a:#65f3cf;--line:#233a47;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
@@ -42,7 +42,7 @@ p{color:var(--dim);max-width:62ch}
 .actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-top:34px;font-size:15px}
 .actions a+a{display:flex;align-items:center;gap:9px}
 figure{margin:0;width:118%;margin-left:-7%;position:relative}
-#ship{width:100%;display:block}
+#stack,#ship{width:100%;display:block}
 .readout{padding:18px 0;border-block:1px solid var(--line);color:#90aab9;font-size:11px;gap:12px;flex-wrap:wrap}
 .readout span:first-child{color:var(--a)}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 12px #63ffce88;margin-right:9px}
@@ -79,20 +79,100 @@ article a{margin-top:auto;color:var(--a)}
 @media(max-width:570px){header .outline{padding:9px 10px;font-size:12px;gap:6px}.kicker,.readout{font-size:10px}.brand{font-size:19px;gap:6px}.brand svg{width:30px}.lead{font-size:16px}.actions{font-size:14px;gap:20px}.cta{padding:13px 15px;gap:12px}.readout{padding:13px 0}.readout>span:nth-child(2){display:none}.split>div>p{font-size:16px}.contact .row{font-size:14px}.tag{letter-spacing:.07em}}
 @media(max-width:350px){header .outline .arrow{display:none}.brand{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.note,.split>div>p.note{font:13px/1.6 var(--mono);color:var(--a);margin-top:24px}
+#research{border-top:1px solid var(--line)}
+.console{border:1px solid #2e5768;border-radius:12px;padding:clamp(18px,3vw,42px);background:linear-gradient(125deg,#0e2d3e,#081925)}
+.steps{display:flex;gap:6px;margin:26px 0 32px;border-bottom:1px solid #294757}
+.steps button{padding:10px 0;flex:1;font-size:clamp(13px,1.1vw,17px);border-bottom:2px solid transparent;color:var(--dim)}
+.steps button[aria-pressed=true]{color:var(--a);border-color:var(--a)}
+.stage p,.departments p{margin-top:15px}
+.stage b{color:var(--ink)}
+.maritime{align-items:center}
+.maritime figure{width:107%;margin:0 0 0 -4%}
+.departments{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;margin:44px 0 90px}
+.departments>div{border-top:1px solid #345160;padding-top:24px}
+.departments h3{font-size:25px}
+@media(max-width:1050px){.departments{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.departments{grid-template-columns:1fr;gap:22px}.steps{gap:4px}.steps button{font-size:12px}.actions{gap:16px}.actions a+a{font-size:13px}}
 </style></head>
 <body id="top">
 <header class="wrap">
 <a class="brand" href="#top"><svg width="37" height="34" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 28 12 6l8 17L28 6l10 22" stroke="#65f3cf" stroke-width="4"/><path d="M10 28h20" stroke="#fff" stroke-width="3"/></svg><span>MarineOptix <b>Lab</b></span></a>
-<nav><a href="#research">Architecture</a><a href="#systems">Projects</a><a href="#cases">Case studies</a></nav>
+<nav><a href="#builder">Company builder</a><a href="#research">Architecture</a><a href="#systems">Shipping</a><a href="#cases">Case studies</a></nav>
 <div class="links"><a class="outline" href="#contact"><span>Contact lab</span> <span class="arrow">↗</span></a></div>
 </header>
 <main>
 <section class="hero"><div class="wrap heroGrid"><div class="heroCopy">
-<div class="kicker">Maritime AI research</div>
-<h1><span>Autonomous</span><span>shipping</span><em>office.</em></h1>
-<p class="lead">We’re building AI agents to run a shipping company’s entire shore office, from crewing and voyage planning to procurement and settlement.</p>
-<div class="actions"><a href="#research" class="cta"><span>Explore architecture</span> <span class="arrow">↓</span></a><a href="https://passmuster.net/" target="_blank" rel="noopener">PassMuster <span class="accent arrow">↗</span></a></div></div>
-<figure><svg id="ship" viewBox="0 0 800 590" role="img" aria-label="MarineOptix Lab / 01">
+<div class="kicker">Autonomous enterprise research</div>
+<h1><span>Building</span><span>autonomous</span><em>companies.</em></h1>
+<p class="lead">Can a founder design a company and let AI run it? We’re researching a company builder for any industry, where interchangeable models discover a niche, design the product, set prices and manage daily operations.</p>
+<div class="actions"><a href="#builder" class="cta"><span>Explore the concept</span> <span class="arrow">↓</span></a><a href="#systems">Shipping experiment <span class="accent arrow">↓</span></a></div></div>
+<figure><svg id="stack" viewBox="0 0 760 604" role="img" aria-label="Company architecture. The founder’s mandate governs a network of agents connected to local and cloud models.">
+<defs>
+<linearGradient id="glass" x2="0.8" y2="1"><stop stop-color="#104c65"/><stop offset="1" stop-color="#091f36"/></linearGradient>
+<linearGradient id="core" x2=".8" y2="1"><stop stop-color="#c0fff0"/><stop offset="1" stop-color="#29d3ba"/></linearGradient>
+<pattern id="cells" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .48 -1 .48 0 0)"><path d="M36 0H0V36" fill="none" stroke="#76e7fa" opacity=".28"/></pattern>
+<g id="plane" stroke-linejoin="round"><path d="M-250 0V12L0 132 250 12V0" fill="#0b394c" stroke="#4285a0"/><path d="M0 -120 250 0 0 120 -250 0Z" fill="url(#glass)" fill-opacity=".92" stroke="currentColor" stroke-width="1.6"/><path d="M0 -120 250 0 0 120 -250 0Z" fill="url(#cells)"/><path d="M-250 6 0 126 250 6" fill="none" stroke="currentColor" opacity=".65"/></g>
+<g id="node" stroke="#87fbe6" stroke-linejoin="round"><path d="M-24 0V-18L0 -6 24 -18V0L0 12Z" fill="#177a85"/><path d="M-24 -18 0 -30 24 -18 0 -6Z" fill="url(#core)"/><path d="M0 -6V12" /></g>
+<g id="rack" stroke="#64c8f0" fill="#0b3b57"><path d="M-50 0V-22L0 2 50 -22V0L0 24Z"/><path d="M-50 -22 0 -46 50 -22 0 2Z" fill="#1d6581"/><path d="M-50 -15 0 9 50 -15M-50 -8 0 16 50 -8" fill="none"/></g>
+</defs>
+<g transform="translate(345 447)" color="#5da5ea">
+<use href="#plane"/><use href="#rack" x="-112"/><use href="#rack" x="112"/><use href="#rack" y="58"/><use href="#rack" y="-58"/>
+<path d="M-112 -22V-170M112 -22V-170M0 36V-112" stroke="#61ddff" stroke-dasharray="4 6"/>
+</g>
+<g transform="translate(345 301)" color="#5fded9">
+<use href="#plane"/>
+<path d="M-164 0 0 78 164 0 0 -78Z M-164 0H164M0 -78V78M-82 -39 82 39M-82 39 82 -39" stroke="#65f3cf" fill="none" stroke-width="1.8"/>
+<use href="#node" x="-164"/><use href="#node" x="164"/><use href="#node" x="-82" y="39"/><use href="#node" x="82" y="39"/><use href="#node" x="-82" y="-39"/><use href="#node" x="82" y="-39"/><use href="#node" y="78"/><use href="#node" y="-78"/><use href="#node" transform="scale(1.45)"/>
+<path d="M-164 -18V-146M164 -18V-146M0 60V-68" stroke="#72ffde" stroke-dasharray="4 6"/>
+</g>
+<g transform="translate(345 155)" color="#7cffe1">
+<use href="#plane"/>
+<g fill="none" stroke="#71f6d5"><ellipse rx="146" ry="70" stroke-dasharray="2 6" stroke-width="3"/><ellipse rx="124" ry="59"/><ellipse rx="99" ry="47" opacity=".45"/></g>
+<use href="#node" transform="scale(2.6)"/>
+<path d="M-25 -47 0 -59 25 -47 0 -35Z" fill="#0b464c"/>
+</g>
+<g stroke="#86c5d5" fill="none"><path d="M485 98 539 44H717M568 302 615 255H740M485 508 540 563H712"/></g>
+<g fill="#80f6dc"><circle cx="485" cy="98" r="4"/><circle cx="568" cy="302" r="4"/><circle cx="485" cy="508" r="4"/></g>
+<g fill="#b9f6ec" font-family="monospace" font-size="16" letter-spacing="1"><text x="540" y="32">01 / MANDATE</text><text x="616" y="243">02 / AGENTS</text><text x="540" y="551">03 / MODELS</text></g>
+</svg></figure>
+</div></section>
+<div class="wrap readout"><span><i class="dot"></i><span>Research programme</span></span><span>MO–01 &nbsp; / &nbsp; <b>Shipping experiment</b></span><span>Local inference + cloud</span></div>
+
+<section class="block split wrap" id="builder">
+<div><div class="kicker">01 / Company builder</div>
+<h2>The founder is the architect.</h2>
+<p>Imagine starting with a mandate as broad as “build a profitable service for small businesses.” You set the capital ceiling, risk limits and decisions you reserve. You choose the models. The agents have to work out what to sell, to whom and at what price.</p>
+<p class="note">Research concept · Explore one illustrative decision cycle.</p></div>
+<div class="console"><div class="tag">Example mandate &nbsp; / &nbsp; B2B services</div>
+<div class="steps" role="group" aria-label="Select a stage of the example">
+<button aria-pressed="true" data-stage="0">Discover</button><button aria-pressed="false" data-stage="1">Design</button><button aria-pressed="false" data-stage="2">Price</button><button aria-pressed="false" data-stage="3">Operate</button></div>
+<div aria-live="polite">
+<div class="stage"><h3>Which problem is worth solving?</h3><p>Research agents compare customer interviews, public tenders and competitor offers. They generate business ideas and identify buyers with a recurring problem.</p><p><b>Candidate niche</b> — independent workshops that lose orders while waiting for supplier quotes.</p></div>
+<div class="stage" hidden><h3>What should the company sell?</h3><p>A product agent maps the delay to a specific task. A second model challenges the proposed service against cheaper alternatives and defines a paid pilot.</p><p><b>First offer</b> — turn incoming supplier emails into a comparable shortlist of parts, lead times and landed costs.</p></div>
+<div class="stage" hidden><h3>What would customers pay?</h3><p>Pricing agents estimate delivery costs, model demand at different prices and select a bounded experiment. Observed purchases update the forecast.</p><p><b>Test proposal</b> — compare a $49 monthly plan with $4 per completed quote comparison. These are hypothetical prices.</p></div>
+<div class="stage" hidden><h3>When should the business change?</h3><p>Agents coordinate acquisition, delivery, billing and support. A controller tracks contribution margin, repeat use and errors against the founder’s limits.</p><p><b>Decision rule</b> — pause expansion if manual corrections erase the margin. Test a narrower parts catalogue before spending more.</p></div>
+</div></div></section>
+<section class="block split wrap" id="research">
+<div><div class="kicker">02 / Reference architecture</div>
+<h2>How do agents run a business?</h2>
+<p>Our long-term test is whether software can perform every recurring office function with no permanent office staff. The founder retains control over objectives, capital and delegated authority. The architecture below is our proposed design.</p></div>
+<div>
+<details open><summary><span class="num">01</span><span>Operational digital twin</span></summary>
+<p>A temporal knowledge graph links customers, products, contracts, resources and obligations. Each fact carries its source, validity interval and revision. When a supplier changes a quote, the system identifies affected offers and recalculates their margins.</p></details>
+<details><summary><span class="num">02</span><span>Private and cloud inference</span></summary>
+<p>In our reference design, Qwen or Llama served through vLLM extracts records inside the operator’s network. A policy gateway routes approved, de-identified context to Azure OpenAI or Amazon Bedrock for complex reasoning. If inference fails, the job queues locally. Raw documents stay inside the boundary.</p></details>
+<details><summary><span class="num">03</span><span>Evidence and model selection</span></summary>
+<p>Hybrid retrieval combines keyword search, vector similarity and graph traversal. Each agent receives only the records its role permits. A model router chooses an inference endpoint by task, privacy policy, latency and cost. An independent verifier checks cited evidence against source revisions before accepting an output.</p></details>
+<details><summary><span class="num">04</span><span>Agent orchestration</span></summary>
+<p>Specialist agents propose actions through typed tool interfaces. A planner decomposes objectives into tasks with explicit dependencies and completion checks. A durable workflow engine such as Temporal tracks deadlines, dependencies and recovery. Each external action carries an idempotency key so compatible systems can detect and suppress duplicate requests.</p></details>
+<details><summary><span class="num">05</span><span>Authority and verification</span></summary>
+<p>An independent rules engine checks permissions, spending limits and evidence freshness before execution. Conflicting documents, hiring decisions and financial commitments require an authorised person. Agents first replay historical cases in shadow mode with no permission to act.</p></details>
+</div></section>
+<section class="tint" id="systems"><div class="wrap block"><div class="split maritime"><div><div class="kicker">03 / Experiment 01</div><h2>A shipping company as our first test.</h2>
+<p>One change of port can disrupt a crew rotation, a repair window and an inspection. Shipping lets us test whether autonomous departments can resolve competing obligations while sharing one operational record.</p>
+<p class="note">Proposed shore organisation · Research in progress</p></div><figure><svg id="ship" viewBox="0 0 800 590" role="img" aria-label="Experiment 01 — container ship and connected shore departments">
 <defs><pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" stroke="#76ccdc" opacity=".14" fill="none"/></pattern>
 <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
 <mask id="mask"><rect width="800" height="590" fill="url(#fade)"/></mask></defs>
@@ -105,28 +185,16 @@ article a{margin-top:auto;color:var(--a)}
 <g fill="none" stroke="#65f3cf" stroke-width="1"><path d="M217 326V188L161 132H74M450 221V92L488 54H600M593 284V407L633 447H747"/>
 <g fill="#65f3cf"><circle cx="217" cy="326" r="4"/><circle cx="450" cy="221" r="4"/><circle cx="593" cy="284" r="4"/></g>
 <g stroke-opacity=".5"><circle cx="217" cy="326" r="10"/><circle cx="450" cy="221" r="10"/><circle cx="593" cy="284" r="10"/></g></g>
-<g font-family="monospace" font-size="14" letter-spacing="1.5" fill="#86f7d8"><text x="74" y="120">01 / CREW</text><text x="488" y="42">02 / VOYAGE</text><text x="608" y="470">03 / SUPPLY</text></g></svg></figure>
-</div></section>
-<div class="wrap readout"><span><i class="dot"></i><span>Research programme</span></span><span>MO–01 &nbsp; / &nbsp; <b>Shore operations</b></span><span>Local inference + cloud</span></div>
-
-<section class="block split wrap" id="research">
-<div><div class="kicker">01 / Architecture</div>
-<h2>Can an office run without a staff?</h2>
-<p>Our research asks whether a network of software agents could replace the entire permanent shore staff. In our proposed design the owner sets mandates, accountable specialists resolve exceptions, and every action leaves a replayable record.</p></div>
-<div>
-<details open><summary><span class="num">01</span><span>Operational digital twin</span></summary>
-<p>A temporal graph links ships, voyages, people, contracts and obligations. Each fact carries its source, validity interval and revision. A change of joining port triggers a review of dependent plans, from relief availability to flight connections.</p></details>
-<details><summary><span class="num">02</span><span>Private and cloud inference</span></summary>
-<p>In our reference design, Qwen or Llama served through vLLM extracts records inside the operator’s network. A policy gateway routes approved, de-identified context to Azure OpenAI or Amazon Bedrock for complex reasoning. If inference fails, the job queues locally. Raw documents stay inside the boundary.</p></details>
-<details><summary><span class="num">03</span><span>Agent orchestration</span></summary>
-<p>Crewing, procurement and operations agents propose typed actions. A durable workflow engine such as Temporal tracks deadlines, dependencies and recovery. Each external action carries an idempotency key so a retry can’t silently duplicate an order or invitation.</p></details>
-<details><summary><span class="num">04</span><span>Authority and verification</span></summary>
-<p>An independent rules engine checks permissions, spending limits and evidence freshness before execution. Conflicting documents, hiring decisions and financial commitments require an authorised person. Agents first replay historical cases in shadow mode with no permission to act.</p></details>
-</div></section>
-<section class="tint" id="systems"><div class="wrap block"><div class="kicker">02 / Projects</div>
-<h2>Crewing comes first.</h2>
-<p class="lead">Our first end-to-end scenario is finding a relief engineer, confirming availability and conducting a preliminary interview.</p>
-<div class="modules">
+<g font-family="monospace" font-size="14" letter-spacing="1.5" fill="#86f7d8"><text x="74" y="120">01 / CREW</text><text x="488" y="42">02 / VOYAGE</text><text x="608" y="470">03 / SUPPLY</text></g></svg></figure></div>
+<div class="departments">
+<div><h3>Crewing</h3><p>Match a relief request to documented sea service, confirm availability and arrange a preliminary interview.</p></div>
+<div><h3>Technical</h3><p>Reconcile defect reports with maintenance history, maker guidance, spares and port windows. Prepare work packages for the superintendent.</p></div>
+<div><h3>Vetting</h3><p>Map inspection observations to evidence, track corrective actions and flag gaps before a SIRE 2.0 review.</p></div>
+<div><h3>QHSE</h3><p>Link near misses to procedures and recurring hazards. Route proposed changes to the quality, health, safety and environment team for review.</p></div>
+<div><h3>Marine operations</h3><p>Propagate revised ETAs across port calls, service bookings and crew changes. Surface conflicts for the operator and master.</p></div>
+<div><h3>Procurement &amp; finance</h3><p>Compare landed costs and delivery dates, reconcile invoices with orders and receipts, and escalate exceptions before payment.</p></div>
+</div>
+<div class="kicker">First workflow / Crewing</div><h2>From vacancy to interview.</h2><div class="modules">
 <article><div class="tag">01 &nbsp; / &nbsp; In design</div><h3>Candidate search &amp; outreach</h3>
 <p>An agent will parse the owner’s requisition, search authorised CV databases and cite evidence of time in rank, tanker service and Framo experience. With approval, it will contact the seafarer to confirm a joining date.</p>
 <a href="#contact"><span>Discuss a pilot</span> ↗</a></article>
@@ -134,19 +202,25 @@ article a{margin-top:auto;color:var(--a)}
 <p>Voice and text interviews in English, tailored to rank and vessel type. PassMuster asks follow-up questions and produces a criteria-based report. Seafarers can practise independently. Company invitations support separate, consent-based reporting.</p>
 <a href="https://passmuster.net/" target="_blank" rel="noopener"><span>Open PassMuster</span> ↗</a></article>
 </div></div></section>
-<section id="cases" class="wrap block"><div class="kicker">03 / Industry case studies</div>
+<section id="cases" class="wrap block"><div class="kicker">04 / Industry case studies</div>
 <h2>Evidence from the field</h2>
 <p style="margin-bottom:36px">Independent examples from shipping and logistics, published by the operators and their technology providers.</p>
 <a class="case" target="_blank" rel="noopener" href="https://aws.amazon.com/blogs/architecture/vessel-specific-voyage-optimization-with-machine-learning-manta-on-aws/"><span>Manta / AWS</span><span>Vessel-specific machine learning for voyage optimisation</span><span class="arrow">↗</span></a>
 <a class="case" target="_blank" rel="noopener" href="https://www.microsoft.com/en/customers/story/19575-ch-robinson-azure-ai-studio"><span>C.H. Robinson</span><span>Automating inbound logistics requests with Azure AI</span><span class="arrow">↗</span></a>
 <a class="case" target="_blank" rel="noopener" href="https://www.zeronorth.com/press/zeronorth-voyage-optimisation-volare-shipping"><span>Volare Shipping</span><span>Rolling out ZeroNorth voyage optimisation across a tanker fleet</span><span class="arrow">↗</span></a>
 </section>
-<section class="contact" id="contact"><div class="wrap split"><div><div class="kicker">04 / Collaborate</div><h2>Bring us a workflow.</h2></div>
-<div><p>We invite crewing teams and shipowners to explore a pilot using an anonymised vacancy. Tell us where your team loses the most time between receiving a requisition and interviewing a candidate.</p>
+<section class="contact" id="contact"><div class="wrap split"><div><div class="kicker">05 / Collaborate</div><h2>Bring us a workflow.</h2></div>
+<div><p>We’re looking for founders and operators across industries. Tell us which decisions you would delegate to an agent, what evidence it would need and where you would draw the line.</p>
 <div class="row"><a href="mailto:2468by4koff@gmail.com">2468by4koff@gmail.com ↗</a><button data-copy="2468by4koff@gmail.com">Copy</button></div>
 <div class="row"><a href="https://t.me/by4koff" target="_blank" rel="noopener">Telegram @by4koff ↗</a><button data-copy="@by4koff">Copy</button></div></div></div></section>
 </main><footer class="wrap foot"><span>© <span id="year"></span> MarineOptix Lab</span><a href="#top">Back to top ↑</a></footer>
 <script>
+const stages = document.querySelectorAll('.stage');
+const controls = document.querySelectorAll('[data-stage]');
+controls.forEach(button => button.addEventListener('click', () => {
+  controls.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  stages.forEach((stage, index) => stage.hidden = index !== Number(button.dataset.stage));
+}));
 document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
   try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}
